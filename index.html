@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <button id="rectangle" style="width: 100px; height: 50px; background-color: blue; color: white; border: none; cursor: pointer; visibility: visible;" onclick="rectangle()">Rectangle Area</button>
+        <button id="circle" style="width: 100px; height: 50px; background-color: green; color: white; border: none; cursor: pointer; visibility: visible;" onclick="circle()">Circle Area</button>
+        <button id="triangle" style="width: 100px; height: 50px; background-color: red; color: white; border: none; cursor: pointer; visibility: visible;" onclick="triangle()">Triangle Area</button>
+        <button id="Perimeter Of Circle" style="width: 100px; height: 50px; background-color: purple; color: white; border: none; cursor: pointer; visibility: visible;" onclick="para()"> Perimeter of Circle</button>
+        <br>
+        <br>
+        <br>
+
+        <textarea id="length" style="visibility: hidden;"></textarea>
+        <textarea id="breadth" style="visibility: hidden;"></textarea>
+        <textarea id="radius" style="visibility: hidden;"></textarea>
+        <textarea id="base" style="visibility: hidden;"></textarea>
+        <textarea id="height" style="visibility: hidden;"></textarea>
+        <p id="result"></p>
+        <br>
+        <br>
+        <button id="calculate" style="width: 100px; height: 50px; background-color: orange; color: white; border: none; cursor: pointer; visibility: visible;">Calculate</button>
+
+        <script>
+            var a = ""
+            var b = ""
+            var h = ""
+            var r = ""
+            var base = ""
+            var area = ""
+            function rectangle() {
+                document.getElementById("length").style.visibility = "visible";
+                document.getElementById("breadth").style.visibility = "visible";
+                document.getElementById("radius").style.visibility = "hidden";
+                document.getElementById("height").style.visibility = "hidden";
+                document.getElementById("base").style.visibility = "hidden";
+
+                calculate.onclick = function() {
+                    a = document.getElementById("length").value;
+                    b = document.getElementById("breadth").value;
+                    area = a * b;
+                    document.getElementById("result").innerHTML = "Area of Rectangle: " + area;
+                }
+            }
+            function circle() {
+                document.getElementById("radius").style.visibility = "visible";
+                document.getElementById("height").style.visibility = "hidden";
+                document.getElementById("base").style.visibility = "hidden";
+                document.getElementById("length").style.visibility = "hidden";
+                document.getElementById("breadth").style.visibility = "hidden";
+
+                calculate.onclick = function() {
+                    r = document.getElementById("radius").value;
+                    area = 3.14 * r * r;
+                    document.getElementById("result").innerHTML = "Area of Circle: " + area;
+                }
+            }
+            function triangle() {
+                document.getElementById("base").style.visibility = "visible";
+                document.getElementById("height").style.visibility = "visible";
+                document.getElementById("radius").style.visibility = "hidden";
+                document.getElementById("length").style.visibility = "hidden";
+                document.getElementById("breadth").style.visibility = "hidden";
+                calculate.onclick = function() {
+                    base = document.getElementById("base").value;
+                    h = document.getElementById("height").value;
+                    area = h * base /2;
+                    document.getElementById("result").innerHTML = "Area of Triangle: " + area;
+                }
+            }
+            function para() {
+                document.getElementById("length").style.visibility = "hidden";
+                document.getElementById("breadth").style.visibility = "hidden";
+                document.getElementById("radius").style.visibility = "visible";
+                document.getElementById("height").style.visibility = "hidden";
+                document.getElementById("base").style.visibility = "hidden";
+                calculate.onclick = function() {
+                    r = document.getElementById("radius").value;
+                    area = 2 * 3.14 * r;
+                    document.getElementById("result").innerHTML = "Perimeter of Circle: " + area;
+                }
+            }
+        </script>
+    </body>
+</html>
